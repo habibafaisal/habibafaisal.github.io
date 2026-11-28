@@ -20,7 +20,7 @@ const { Content } = await render(post);
       {
         post.data.updated && (
           <div class="mono">
-            Updated <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time>
+            updated <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time>
           </div>
         )
       }
@@ -30,5 +30,5 @@ const { Content } = await render(post);
       <Content />
     </div>
   </article>
-  <p class="back"><a href={url('/writing/')}>← All writing</a></p>
+  <p class="back"><a href={url('/writing/')}>← all writing</a></p>
 </Base>

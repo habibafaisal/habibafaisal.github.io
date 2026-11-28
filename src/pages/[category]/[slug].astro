@@ -23,10 +23,10 @@ const category = post.id.split('/')[0];
     <header class="post-header">
       <h1>{post.data.title}</h1>
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-      {post.data.updated && <div class="mono">Updated <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time></div>}
+      {post.data.updated && <div class="mono">updated <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time></div>}
       {post.data.tags && post.data.tags.length > 0 && <div class="mono">{post.data.tags.join(', ')}</div>}
     </header>
     <div class="prose"><Content /></div>
   </article>
-  <p class="back"><a href={url(`/${category}/`)}>← All {category}</a></p>
+  <p class="back"><a href={url(`/${category}/`)}>← all {category}</a></p>
 </Base>

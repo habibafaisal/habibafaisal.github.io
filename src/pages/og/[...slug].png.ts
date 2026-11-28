@@ -8,12 +8,13 @@ export const getStaticPaths = (async () => {
   // Section pages already carry the name bottom-right, so the subtitle is the site's host.
   const siteName = new URL(import.meta.env.SITE).host;
   const pages = [
-    { slug: 'home', title: NAME, subtitle: 'Software engineer · Karachi' },
-    { slug: 'work', title: 'Work', subtitle: siteName },
-    { slug: 'writing', title: 'Writing', subtitle: siteName },
-    { slug: 'about', title: 'About', subtitle: siteName },
-    { slug: 'mellow', title: 'Mellow for Google Docs', subtitle: 'Dark mode and a writer sidebar' },
-    { slug: 'falcon', title: 'Falcon', subtitle: 'A Claude Code harness for careful projects' },
+    { slug: 'home', title: NAME, subtitle: 'software engineer · karachi' },
+    { slug: 'work', title: 'work', subtitle: siteName },
+    { slug: 'writing', title: 'writing', subtitle: siteName },
+    { slug: 'about', title: 'about', subtitle: siteName },
+    { slug: 'thoughts', title: 'thoughts', subtitle: siteName },
+    { slug: 'mellow', title: 'mellow for google docs', subtitle: 'dark mode and a writer sidebar' },
+    { slug: 'falcon', title: 'falcon', subtitle: 'a claude code harness for careful projects' },
   ];
   const posts = (await getPosts()).map((p) => ({
     slug: `writing/${p.id}`,

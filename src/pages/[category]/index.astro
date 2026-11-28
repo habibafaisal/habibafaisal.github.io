@@ -13,7 +13,7 @@ const posts = await getPostsInCategory(category!);
 const title = category!.replace(/-/g, ' ');
 ---
 
-<Base title={title} description={`Posts in ${title}.`}>
+<Base title={title} description={`posts in ${title}.`}>
   <h1>{title}</h1>
   <ul class="list post-list" style="margin-top:2.25rem">
     {posts.map((post) => (

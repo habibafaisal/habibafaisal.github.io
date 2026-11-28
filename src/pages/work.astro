@@ -3,9 +3,9 @@ import Base from '../layouts/Base.astro';
 import { work, projects } from '../data/work';
 ---
 
-<Base title="Work" ogImage="/og/work.png" description="Where I’ve worked, what I built, and the decisions I made.">
-  <h1>Work</h1>
-  <p class="muted">Newest first.</p>
+<Base title="work" ogImage="/og/work.png" description="where i’ve worked, what i built, and the decisions i made.">
+  <h1>work</h1>
+  <p class="muted">newest first.</p>
 
   {
     work.map((w) => (
@@ -30,7 +30,7 @@ import { work, projects } from '../data/work';
     ))
   }
 
-  <h2 class="section-title">Side projects</h2>
+  <h2 class="section-title">side projects</h2>
   {
     projects.map((p) => (
       <section class="entry">

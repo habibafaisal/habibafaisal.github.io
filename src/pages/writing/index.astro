@@ -7,19 +7,19 @@ const posts = await getPostsInCategory('writing');
 // Writing published on other sites. Newest first.
 const elsewhere = [
   {
-    title: 'From Express to NestJS: Navigating the Learning Curve',
+    title: 'from express to nestjs: navigating the learning curve',
     href: 'https://medium.com/@habibafaisal8/from-express-to-nestjs-navigating-the-learning-curve-747f5c601877',
     date: new Date('2025-04-18'),
-    description: 'Modules, decorators, DTOs and dependency injection, for someone coming from Express. On Medium.',
+    description: 'modules, decorators, dtos and dependency injection, for someone coming from express. on medium.',
   },
 ];
 ---
 
-<Base title="Writing" ogImage="/og/writing.png" description="Notes on fintech and credit systems, unfamiliar domains, and product work as an engineer.">
-  <h1>Writing</h1>
+<Base title="writing" ogImage="/og/writing.png" description="notes on fintech and credit systems, unfamiliar domains, and product work as an engineer.">
+  <h1>writing</h1>
   <p class="muted">
-    Fintech and credit systems, building in unfamiliar domains, and product work as an engineer.
-    <a href={url('/rss.xml')}>RSS</a>.
+    fintech and credit systems, building in unfamiliar domains, and product work as an engineer.
+    <a href={url('/rss.xml')}>rss</a>.
   </p>
 
   {
@@ -36,11 +36,11 @@ const elsewhere = [
         ))}
       </ul>
     ) : (
-      <p>Nothing here yet.</p>
+      <p>nothing here yet.</p>
     )
   }
 
-  <h2 class="section-title">Elsewhere</h2>
+  <h2 class="section-title">elsewhere</h2>
   <ul class="list post-list">
     {
       elsewhere.map((p) => (

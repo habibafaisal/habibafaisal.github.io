@@ -1,6 +1,6 @@
 ---
 title: "why i built this"
-description: "one place for the work I've done, and a place to write."
+description: "one place for the work i've done, and a place to write."
 date: 2026-10-22
 ---
 

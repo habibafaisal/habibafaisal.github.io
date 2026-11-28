@@ -10,9 +10,9 @@ const CASES_URL = `${REPO_URL}/tree/main/examples/case-studies`;
 const VIDEO_ID = 'AUtNaEk-cLc';
 const VIDEO_URL = `https://youtu.be/${VIDEO_ID}`;
 
-const title = 'Falcon: a Claude Code harness for codebases where a silent bug is expensive';
+const title = 'falcon: a claude code harness for codebases where a silent bug is expensive';
 const description =
-  'Falcon is an open-source Claude Code harness for careful projects (money, health, auth, data, infra): risk-tiered ownership, tests seen failing, independent review, and every caught miss turned into a check.';
+  'falcon is an open-source claude code harness for careful projects (money, health, auth, data, infra): risk-tiered ownership, tests seen failing, independent review, and every caught miss turned into a check.';
 
 const appLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -46,70 +46,70 @@ const videoLd = JSON.stringify({
     <script type="application/ld+json" set:html={videoLd} />
   </Fragment>
 
-  <h1>Falcon</h1>
+  <h1>falcon</h1>
   <p class="lede">
-    A Claude Code harness for codebases where a <em>silent</em> bug is expensive: the kind that
-    passes its own tests and is wrong anyway. Money, health, auth, data pipelines, infrastructure.
+    a claude code harness for codebases where a <em>silent</em> bug is expensive: the kind that
+    passes its own tests and is wrong anyway. money, health, auth, data pipelines, infrastructure.
   </p>
 
   <p class="cta">
-    <a class="button" href={REPO_URL}>Falcon on GitHub</a>
+    <a class="button" href={REPO_URL}>falcon on github</a>
   </p>
 
   <div class="video">
     <iframe
       src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}`}
-      title="Falcon walkthrough"
+      title="falcon walkthrough"
       loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen></iframe>
   </div>
-  <p class="muted">One change, a fee split, followed through every step. <a href={VIDEO_URL}>Watch on YouTube</a>.</p>
+  <p class="muted">one change, a fee split, followed through every step. <a href={VIDEO_URL}>watch on youtube</a>.</p>
 
   <div class="prose">
-    <h2>Why I built it</h2>
+    <h2>why i built it</h2>
     <p>
-      Our tests passed, but the ledger was off from the bank. The agent had written the code and the
-      tests in the same session, so the tests agreed with the code and both were wrong. A balanced
+      our tests passed, but the ledger was off from the bank. the agent had written the code and the
+      tests in the same session, so the tests agreed with the code and both were wrong. a balanced
       ledger sums to zero either way, so no balance check could have told them apart.
     </p>
     <p>
-      Test-first doesn’t help when the same mind writes the reading of the spec, the test and the
-      code. Most agent harnesses spend the same process on every change. Falcon spends it where a
+      test-first doesn’t help when the same mind writes the reading of the spec, the test and the
+      code. most agent harnesses spend the same process on every change. falcon spends it where a
       silent bug would cost something.
     </p>
 
-    <h2>How it works</h2>
+    <h2>how it works</h2>
     <ul>
       <li>
-        <strong>Risk-tiered ownership.</strong> Work is tiered by what a silent bug would corrupt,
-        not by how hard it looks. Boilerplate is delegated. Critical code is UNDERSTAND-IT: the
+        <strong>risk-tiered ownership.</strong> work is tiered by what a silent bug would corrupt,
+        not by how hard it looks. boilerplate is delegated. critical code is understand-it: the
         human hears the design one concept at a time and ratifies a plan before any code is
         written.
       </li>
       <li>
-        <strong>Graded evidence, independent review.</strong> Nothing is just “done”. The builder
-        never verifies its own work; a fresh agent does. A test only counts once it’s been seen
+        <strong>graded evidence, independent review.</strong> nothing is just “done”. the builder
+        never verifies its own work; a fresh agent does. a test only counts once it’s been seen
         failing with its guard broken.
       </li>
       <li>
-        <strong>Misses become checks.</strong> Every miss a human catches becomes an escape record
+        <strong>misses become checks.</strong> every miss a human catches becomes an escape record
         and an enforced check in the same session, not a note.
       </li>
       <li>
-        <strong>A guard ladder.</strong> Rules that get broken move from prose, to failing checks, to
+        <strong>a guard ladder.</strong> rules that get broken move from prose, to failing checks, to
         hooks that block.
       </li>
       <li>
-        <strong>State lives in the repo.</strong> Tiers, plans, the mistake log and the session
+        <strong>state lives in the repo.</strong> tiers, plans, the mistake log and the session
         handoff are files, so they survive <code>/clear</code> and get reviewed like code.
       </li>
     </ul>
 
-    <h2>Results so far</h2>
+    <h2>results so far</h2>
     <ul>
-      <li><strong>20 escapes</strong>: misses a human caught after every automated layer passed. Each shipped a new check the same session.</li>
+      <li><strong>20 escapes</strong>: misses a human caught after every automated layer passed. each shipped a new check the same session.</li>
       <li><strong>27 mistake classes</strong> logged, each with the guard that stops it.</li>
       <li>
         <strong>2 recurrences</strong> after a guard existed, and both were the guard ladder at
@@ -118,26 +118,26 @@ const videoLd = JSON.stringify({
       </li>
     </ul>
     <p>
-      The <a href={CASES_URL}>case studies</a> walk through seven of those misses and the check each
+      the <a href={CASES_URL}>case studies</a> walk through seven of those misses and the check each
       one produced. <a href={METHOD_URL}>METHOD.md</a> explains the loops one at a time.
     </p>
 
-    <h2>Install</h2>
-    <p>Once per machine, clone Falcon and add the <code>falcon-init</code> skill:</p>
+    <h2>install</h2>
+    <p>once per machine, clone falcon and add the <code>falcon-init</code> skill:</p>
     <pre><code>git clone https://github.com/habibafaisal/falcon.git ~/falcon
 mkdir -p ~/.claude/skills && cp -r ~/falcon/skills/falcon-init ~/.claude/skills/</code></pre>
     <p>
-      Then open Claude Code in your repo and say <strong>“set up falcon”</strong>. It copies the
-      files in and runs a short interview where you choose what counts as UNDERSTAND-IT for your
-      domain. Your choices are recorded as the project’s first decision record.
+      then open claude code in your repo and say <strong>“set up falcon”</strong>. it copies the
+      files in and runs a short interview where you choose what counts as understand-it for your
+      domain. your choices are recorded as the project’s first decision record.
     </p>
-    <p class="muted">MIT licensed. Falcon is not affiliated with Anthropic.</p>
+    <p class="muted">mit licensed. falcon is not affiliated with anthropic.</p>
 
-    <h2>Contact</h2>
+    <h2>contact</h2>
     <p>
-      Falcon is built by <a href={url('/')}>{NAME}</a>. Questions or a miss Falcon didn’t catch?
-      Email <a href={`mailto:${EMAIL}?subject=Falcon`}>{EMAIL}</a> or open an issue on
-      <a href={REPO_URL}>GitHub</a>.
+      falcon is built by <a href={url('/')}>{NAME}</a>. questions or a miss falcon didn’t catch?
+      email <a href={`mailto:${EMAIL}?subject=Falcon`}>{EMAIL}</a> or open an issue on
+      <a href={REPO_URL}>github</a>.
     </p>
   </div>
 </Base>

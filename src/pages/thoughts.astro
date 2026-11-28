@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { thoughts } from '../data/thoughts';
+---
+
+<Base title="thoughts" ogImage="/og/thoughts.png" description="short thoughts, kept short.">
+  {
+    thoughts.map((q) => (
+      <section class="entry thought">
+        {q.heading && <h2>{q.heading}</h2>}
+        <blockquote>
+          <p>{q.text}</p>
+          {q.by && <footer class="label">— {q.by}</footer>}
+        </blockquote>
+      </section>
+    ))
+  }
+</Base>

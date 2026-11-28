@@ -21,7 +21,7 @@ const {
   noindex = false,
   ogImage = '/og/home.png',
 } = Astro.props;
-const pageTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} — Software engineer`;
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : `${SITE_TITLE} — software engineer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const siteUrl = new URL(url('/'), Astro.site).href;
 const ogImageUrl = new URL(url(ogImage), Astro.site).href;
@@ -33,17 +33,18 @@ const personLd = isHome
       '@type': 'Person',
       name: NAME,
       url: siteUrl,
-      jobTitle: 'Software Engineer',
+      jobTitle: 'software engineer',
       homeLocation: { '@type': 'Place', name: LOCATION },
       sameAs: [...LINKS.map((l) => l.href), MEDIUM],
     })
   : null;
 
 const nav = [
-  { label: 'Home', href: url('/') },
-  { label: 'Work', href: url('/work/') },
-  { label: 'Writing', href: url('/writing/') },
-  { label: 'About', href: url('/about/') },
+  { label: 'home', href: url('/') },
+  { label: 'work', href: url('/work/') },
+  { label: 'writing', href: url('/writing/') },
+  { label: 'thoughts', href: url('/thoughts/') },
+  { label: 'about', href: url('/about/') },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
@@ -90,7 +91,7 @@ const isCurrent = (href: string) =>
     )}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">skip to content</a>
     <div class="wrap">
       <header class="site-header">
         <nav aria-label="Main">
@@ -114,7 +115,7 @@ const isCurrent = (href: string) =>
       <footer class="site-footer">
         <div class="footer-links">
         {
-          [{ label: EMAIL, href: `mailto:${EMAIL}` }, ...LINKS, { label: 'RSS', href: url('/rss.xml') }].map(
+          [{ label: EMAIL, href: `mailto:${EMAIL}` }, ...LINKS, { label: 'rss', href: url('/rss.xml') }].map(
             (l, i, all) => (
               <span class="item">
                 <a href={l.href}>{l.label}</a>
