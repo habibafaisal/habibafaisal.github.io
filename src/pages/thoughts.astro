@@ -9,7 +9,7 @@ import { thoughts } from '../data/thoughts';
       <section class="entry thought">
         {q.heading && <h2>{q.heading}</h2>}
         <blockquote>
-          <p>{q.text}</p>
+          {q.text.split('\n\n').map((para) => <p>{para}</p>)}
           {q.by && <footer class="label">— {q.by}</footer>}
         </blockquote>
       </section>
