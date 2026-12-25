@@ -18,7 +18,7 @@ const { Content } = await render(post);
 const category = post.id.split('/')[0];
 ---
 
-<Base title={post.data.title} description={post.data.description} type="article" date={post.data.date} ogImage={`/og/${post.id}.png`}>
+<Base title={post.data.title} description={post.data.description} type="article" date={post.data.date} ogImage={`/og/writing/${post.id}.png`}>
   <article>
     <header class="post-header">
       <h1>{post.data.title}</h1>

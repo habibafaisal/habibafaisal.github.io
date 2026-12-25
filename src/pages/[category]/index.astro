@@ -5,6 +5,7 @@ import { formatDate, getPosts, getPostsInCategory, postPath, url } from '../../l
 export async function getStaticPaths() {
   const categories = new Set((await getPosts()).map((post) => post.id.split('/')[0]));
   categories.delete('writing');
+  categories.delete('posts');
   return [...categories].map((category) => ({ params: { category } }));
 }
 

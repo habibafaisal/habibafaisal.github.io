@@ -374,6 +374,9 @@ main,
   line-height: 1.5;
   margin: 0;
 }
+.thought blockquote p + p {
+  margin-top: 1rem;
+}
 .thought blockquote footer {
   margin-top: 0.5rem;
 }

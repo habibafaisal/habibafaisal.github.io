@@ -13,6 +13,7 @@ export const getStaticPaths = (async () => {
     { slug: 'writing', title: 'writing', subtitle: siteName },
     { slug: 'about', title: 'about', subtitle: siteName },
     { slug: 'thoughts', title: 'thoughts', subtitle: siteName },
+    { slug: 'posts', title: 'posts', subtitle: siteName },
     { slug: 'mellow', title: 'mellow for google docs', subtitle: 'dark mode and a writer sidebar' },
     { slug: 'falcon', title: 'falcon', subtitle: 'a claude code harness for careful projects' },
   ];

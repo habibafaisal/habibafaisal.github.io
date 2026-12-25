@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPostsInCategory } from '../../lib/posts';
+
+// Posts are shown in full, like thoughts. Add files to src/content/posts/.
+const posts = await Promise.all(
+  (await getPostsInCategory('posts')).map(async (post) => ({ post, ...(await render(post)) }))
+);
+---
+
+<Base title="posts" ogImage="/og/posts.png" description="longer thoughts.">
+  {
+    posts.map(({ post, Content }) => (
+      <section class="entry thought">
+        <h2>{post.data.title}</h2>
+        <blockquote>
+          <Content />
+        </blockquote>
+      </section>
+    ))
+  }
+</Base>
