@@ -13,6 +13,9 @@ export default defineConfig({
 
   integrations: [sitemap()],
 
+  // Thoughts is the home page; keep the old address working.
+  redirects: { '/thoughts': '/' },
+
   markdown: {
     // Code blocks follow the reader's light/dark setting.
     shikiConfig: {
