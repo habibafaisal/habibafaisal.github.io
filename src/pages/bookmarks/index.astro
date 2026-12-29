@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { bookmarks } from '../../data/bookmarks';
+---
+
+<Base title="bookmarks" ogImage="/og/bookmarks.png" description="links worth keeping.">
+  <p>keeping them here so i dont lose in between tabs and then they disappear forever</p>
+  <ul class="list" style="margin-top:2.25rem">
+    {
+      bookmarks.map((b) => (
+        <li>
+          <a class="title" href={b.href} target="_blank" rel="noopener">{b.title}</a>
+          {b.by && <span class="desc">{b.by}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</Base>
