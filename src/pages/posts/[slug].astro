@@ -1,0 +1,15 @@
+---
+import PostView from '../../components/PostView.astro';
+import { getPostsInCategory } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPostsInCategory('posts')).map((post) => ({
+    params: { slug: post.id.split('/')[1] },
+    props: { id: post.id },
+  }));
+}
+
+const { id } = Astro.props;
+---
+
+<PostView id={id} />

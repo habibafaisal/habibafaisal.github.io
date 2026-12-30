@@ -1,23 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { render } from 'astro:content';
-import { getPostsInCategory } from '../../lib/posts';
+import PostView from '../../components/PostView.astro';
 
-// Posts are shown in full, like thoughts. Add files to src/content/posts/.
-const posts = await Promise.all(
-  (await getPostsInCategory('posts')).map(async (post) => ({ post, ...(await render(post)) }))
-);
+// The post that opens when you land on /posts/.
+const DEFAULT_POST = 'posts/empathy';
 ---
 
-<Base title="posts" ogImage="/og/posts.png" description="longer thoughts.">
-  {
-    posts.map(({ post, Content }) => (
-      <section class="entry thought">
-        <h2>{post.data.title}</h2>
-        <blockquote>
-          <Content />
-        </blockquote>
-      </section>
-    ))
-  }
-</Base>
+<PostView id={DEFAULT_POST} />

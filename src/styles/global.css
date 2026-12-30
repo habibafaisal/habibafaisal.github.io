@@ -380,3 +380,49 @@ main,
 .thought blockquote footer {
   margin-top: 0.5rem;
 }
+
+/* Posts page: list of posts in the left margin, one post open at a time */
+.posts {
+  position: relative;
+}
+.posts-nav {
+  position: absolute;
+  right: 100%;
+  top: 0.3rem;
+  width: 11rem;
+  margin-right: 3rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.posts-nav li {
+  margin: 0 0 0.6rem;
+}
+.posts-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.posts-nav a:hover,
+.posts-nav a[aria-current='page'] {
+  color: var(--text);
+}
+.posts-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+/* No room in the margin: the list sits above the post instead */
+@media (max-width: 1140px) {
+  .posts-nav {
+    position: static;
+    width: auto;
+    margin: 0 0 2.25rem;
+  }
+  .posts-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+  .posts-nav li {
+    margin: 0;
+  }
+}

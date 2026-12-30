@@ -6,7 +6,7 @@ import { formatDate, getPosts, url } from '../../lib/posts';
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts
-    .filter((post) => !post.id.startsWith('writing/'))
+    .filter((post) => !post.id.startsWith('writing/') && !post.id.startsWith('posts/'))
     .map((post) => {
       const [category, slug] = post.id.split('/');
       return { params: { category, slug }, props: { post } };

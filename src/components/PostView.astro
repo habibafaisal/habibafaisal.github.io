@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPostsInCategory, postPath, url } from '../lib/posts';
+
+interface Props {
+  /** Post id to show, e.g. 'posts/empathy'. */
+  id: string;
+}
+
+// One post at a time, with every post listed in the sidebar. Add files to src/content/posts/.
+const posts = await getPostsInCategory('posts');
+const post = posts.find((p) => p.id === Astro.props.id)!;
+const { Content } = await render(post);
+---
+
+<Base title="posts" ogImage="/og/posts.png" description="longer thoughts.">
+  <div class="posts">
+    <nav class="posts-nav" aria-label="Posts">
+      <ul class="list">
+        {
+          posts.map((p) => (
+            <li>
+              <a href={url(postPath(p.id))} aria-current={p.id === post.id ? 'page' : undefined}>
+                {p.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <section class="entry thought">
+      <h2>{post.data.title}</h2>
+      <blockquote>
+        <Content />
+      </blockquote>
+    </section>
+  </div>
+</Base>
